@@ -2,484 +2,680 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=840, initial-scale=1.0">
-  <title>Music Session — Official Symbian S60 &amp; Nokia N-Gage Microsite</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="page-wrapper">
-    <div class="top-strip">
-      <span class="top-strip-left">SYMBIAN S60 // NOKIA N-GAGE PORTABLE RHYTHM ACTION</span>
-      <span class="top-strip-right">BUILD v1.0 &bull; NATIVE C++ / EKA1</span>
-    </div>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Session — Native Symbian Rhythm Action (S60 / S80 / S90)</title>
+  <style>
+    :root {
+      /* Default Theme: Nokia N-Gage / Series 60 Dark Crimson */
+      --bg-page: #0a0a0c;
+      --bg-container: #141518;
+      --bg-panel: #1c1e22;
+      --bg-panel-alt: #101114;
+      --border-main: #33363d;
+      --border-accent: #d91e36;
+      --text-main: #e6e8ec;
+      --text-muted: #9398a3;
+      --text-inverse: #ffffff;
+      --accent: #e6223a;
+      --accent-hover: #ff334b;
+      --accent-glow: rgba(230, 34, 58, 0.35);
+      --header-grad: linear-gradient(180deg, #22242a 0%, #121316 100%);
+      --btn-grad: linear-gradient(180deg, #f02841 0%, #a81024 100%);
+      --device-shell: linear-gradient(145deg, #2b2e36 0%, #17181d 100%);
+      --device-border: #484c56;
+    }
 
-    <div class="site-container">
-      <header class="site-header">
-        <div class="header-bg-grid"></div>
-        <div class="header-accent-bar"></div>
-        <div class="header-inner">
-          <div class="header-brand">
-            <div class="header-badge">FOR SYMBIAN S60 &amp; N-GAGE</div>
-            <h1 class="game-title">MUSIC <span class="title-red">SESSION</span></h1>
-            <p class="game-tagline">ROCK THE ARENA. POCKET-SIZED.</p>
-          </div>
-          <div class="header-meta-box">
-            <div class="meta-row"><span class="meta-key">GENRE:</span> <span class="meta-val">Rhythm / Music</span></div>
-            <div class="meta-row"><span class="meta-key">PLATFORM:</span> <span class="meta-val">S60 1st &amp; 2nd Ed.</span></div>
-            <div class="meta-row"><span class="meta-key">ENGINE:</span> <span class="meta-val">Symbian C++ 60 FPS</span></div>
-            <div class="meta-row"><span class="meta-key">STATUS:</span> <span class="meta-val status-live">RELEASE v1.0</span></div>
-          </div>
-        </div>
-        <div class="header-gloss-bar"></div>
-      </header>
+    /* Series 80 Theme: Nokia 9300 / 9500 Communicator Silver Metallic */
+    body.theme-s80 {
+      --bg-page: #8f969e;
+      --bg-container: #dfe3e8;
+      --bg-panel: #eceff2;
+      --bg-panel-alt: #cfd5dc;
+      --border-main: #9aa2ac;
+      --border-accent: #1d4e89;
+      --text-main: #1b2026;
+      --text-muted: #4b545e;
+      --text-inverse: #ffffff;
+      --accent: #1d4e89;
+      --accent-hover: #2865b0;
+      --accent-glow: rgba(29, 78, 137, 0.25);
+      --header-grad: linear-gradient(180deg, #f5f7f9 0%, #c3cad2 100%);
+      --btn-grad: linear-gradient(180deg, #2c67b0 0%, #163d6e 100%);
+      --device-shell: linear-gradient(180deg, #e7ebef 0%, #b4bcc5 50%, #98a1ab 100%);
+      --device-border: #7a838e;
+    }
 
-      <nav class="main-nav" aria-label="Main Navigation">
-        <ul class="nav-list">
-          <li><a href="#about" class="nav-tab active" data-tab="about">About</a></li>
-          <li class="nav-sep" aria-hidden="true">|</li>
-          <li><a href="#controls" class="nav-tab" data-tab="controls">Controls</a></li>
-          <li class="nav-sep" aria-hidden="true">|</li>
-          <li><a href="#requirements" class="nav-tab" data-tab="requirements">System Requirements</a></li>
-          <li class="nav-sep" aria-hidden="true">|</li>
-          <li><a href="#tracklist" class="nav-tab" data-tab="tracklist">Tracklist</a></li>
-          <li class="nav-sep" aria-hidden="true">|</li>
-          <li><a href="#download" class="nav-tab" data-tab="download">Download</a></li>
-        </ul>
-      </nav>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-      <div class="content-layout">
-        <main class="main-content">
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: Tahoma, Verdana, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 16px 10px 40px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
 
-          <!-- TAB 1: ABOUT -->
-          <section id="about" class="tab-panel active" data-panel="about">
-            <div class="section-header">
-              <span class="section-tag">01 // OVERVIEW</span>
-              <h2>About Music Session</h2>
-            </div>
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
 
-            <div class="content-box">
-              <div class="lead-banner">
-                <span class="lead-pill">PORTABLE EDITION</span>
-                <strong>ROCK THE ARENA. POCKET-SIZED.</strong>
-              </div>
-              <p>
-                Get ready to turn your Nokia N-Gage or Series 60 smartphone into a portable stage! <strong>Music Session</strong> is a high-energy rhythm action game built natively from the ground up in Symbian C++ for pure, uncompromised speed.
-              </p>
-              <p>
-                Inspired by classic arcade guitar-shredding hits, <em>Music Session</em> challenges your reflexes and sense of rhythm on the go. Hit the falling notes in sync with the beat, build massive combo multipliers, and push your keypad skills to the absolute limit. Whether you're killing time on the bus or competing for the top spot on your local highscore board, the show never stops!
-              </p>
-            </div>
+    a:hover {
+      text-decoration: underline;
+    }
 
-            <div class="content-box">
-              <h3 class="sub-heading">Key Features</h3>
-              <ul class="pixel-list">
-                <li><strong>Native Symbian C++ Engine:</strong> Ultra-responsive input handling and smooth framerate engineered specifically for S60 1st &amp; 2nd Edition hardware.</li>
-                <li><strong>Precision Beat-Matching:</strong> Master 3-lane note highways with real-time timing feedback (<strong>PERFECT</strong>, <strong>GOOD</strong>, and <strong>MISS</strong>).</li>
-                <li><strong>Audio Sync Calibration:</strong> Built-in millisecond offset tuning so your timing stays razor-sharp on both real hardware and PC emulators.</li>
-                <li><strong>Multiple Difficulty Tiers:</strong> Start on <em>Easy</em> to learn the groove, or test your thumbs on <em>Hard</em> mode with rapid-fire note streams.</li>
-                <li><strong>Local Highscore Hall of Fame:</strong> Save your best runs, accuracy percentages, and max streaks directly on your device.</li>
-              </ul>
-            </div>
-            <div class="content-box upcoming-box">
-              <div class="upcoming-header">
-                <h3 class="sub-heading">More Projects &amp; Upcoming Releases</h3>
-                <span class="mini-badge">SYMBIAN DEV LABS</span>
-              </div>
-              <p class="muted-note">
-                Stay tuned for upcoming homebrew games and utilities crafted for Symbian OS Series 60 &amp; N-Gage:
-              </p>
-              <div class="upcoming-grid">
-                <div class="upcoming-card">
-                  <div class="upcoming-thumb">
-                    <span class="thumb-code">[EXPANSION]</span>
-                    <span class="coming-tag">IN DEVELOPMENT</span>
-                  </div>
-                  <div class="upcoming-info">
-                    <h4>Music Session: Track Pack</h4>
-                    <p>New high-BPM charts, classic rock &amp; synthwave MIDI/WAV arrangements, and fresh challenges coming soon to expand your setlist.</p>
-                  </div>
-                </div>
-                <div class="upcoming-card">
-                  <div class="upcoming-thumb">
-                    <span class="thumb-code">[UPCOMING APP]</span>
-                    <span class="coming-tag">CONCEPT</span>
-                  </div>
-                  <div class="upcoming-info">
-                    <h4>Pocket S60 Utility</h4>
-                    <p>A lightweight native Symbian C++ tool built for retro mobile enthusiasts. Clean interface, tiny memory footprint, zero bloat.</p>
-                  </div>
-                </div>
-                <div class="upcoming-card">
-                  <div class="upcoming-thumb">
-                    <span class="thumb-code">[SECRET PROJECT]</span>
-                    <span class="coming-tag">TBA</span>
-                  </div>
-                  <div class="upcoming-info">
-                    <h4>Project &ldquo;BASSLINE&rdquo;</h4>
-                    <p>Another original title forged in pure Symbian C++ is currently in the lab. Stay tuned to this portal for exclusive screenshots and beta <code>.sis</code> builds!</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--bg-container);
+      border: 2px solid var(--border-main);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
 
-          <!-- TAB 2: CONTROLS -->
-          <section id="controls" class="tab-panel" data-panel="controls">
-            <div class="section-header">
-              <span class="section-tag">02 // INPUT MAPPING</span>
-              <h2>In-Game Controls</h2>
-            </div>
+    /* Top Status Bar */
+    .top-bar {
+      background: var(--bg-panel-alt);
+      border-bottom: 1px solid var(--border-main);
+      padding: 5px 14px;
+      font-size: 10px;
+      font-family: "Courier New", monospace;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
 
-            <div class="content-box">
-              <p>
-                <strong>Music Session</strong> is tuned for the iconic Nokia N-Gage &amp; N-Gage QD two-handed layout as well as standard Series 60 candybar keypads. On the title screen, press <strong>Key 5</strong> to jump straight into the main menu.
-              </p>
+    /* Header & Pick Logo */
+    header {
+      background: var(--header-grad);
+      border-bottom: 2px solid var(--border-accent);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
 
-              <table class="retro-table">
-                <thead>
-                  <tr>
-                    <th>N-Gage / S60 Key</th>
-                    <th>In-Game Action</th>
-                    <th>Notes</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><span class="keycap">1</span> / <span class="keycap">4</span></td>
-                    <td><strong>Left Fret Lane</strong></td>
-                    <td>Hit incoming notes in Lane 1.</td>
-                  </tr>
-                  <tr>
-                    <td><span class="keycap">2</span> / <span class="keycap">5</span></td>
-                    <td><strong>Center Fret Lane / Start</strong></td>
-                    <td>Hit notes in Lane 2; press <code>5</code> on the Title Screen to start.</td>
-                  </tr>
-                  <tr>
-                    <td><span class="keycap">3</span> / <span class="keycap">6</span></td>
-                    <td><strong>Right Fret Lane</strong></td>
-                    <td>Hit incoming notes in Lane 3.</td>
-                  </tr>
-                  <tr>
-                    <td><span class="keycap">D-Pad</span> (Up / Down / Left / Right)</td>
-                    <td><strong>Menu Navigation</strong></td>
-                    <td>Browse tracklist, navigate menus, and adjust audio offset.</td>
-                  </tr>
-                  <tr>
-                    <td><span class="keycap">Left / Right Softkeys</span></td>
-                    <td><strong>Select / Pause / Back</strong></td>
-                    <td>Confirm selections, pause active gameplay, or return to previous menu.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
 
-            <div class="content-box info-callout">
-              <h3 class="sub-heading">N-Gage QD Emulator Keyboard Defaults</h3>
-              <p>
-                Playing on PC via the <strong>N-Gage QD Emulator (EKA1)</strong>? Use your PC numpad or standard number row (<code>1</code>&ndash;<code>6</code>) for fret lanes, <strong>Arrow Keys</strong> for the D-Pad, <strong>Enter / Space</strong> for D-Pad Center, and <strong>F1 / F2</strong> (or <code>Q</code> / <code>E</code> depending on your build) for Left/Right Softkeys.
-              </p>
-            </div>
-          </section>
+    .logo-svg {
+      width: 66px;
+      height: 74px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+    }
 
-          <!-- TAB 3: SYSTEM REQUIREMENTS -->
-          <section id="requirements" class="tab-panel" data-panel="requirements">
-            <div class="section-header">
-              <span class="section-tag">03 // COMPATIBILITY</span>
-              <h2>System Requirements</h2>
-            </div>
+    .brand-text .tag {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--text-inverse);
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 6px;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
 
-            <div class="content-box">
-              <p>
-                Engineered for maximum compatibility across early-to-mid 2000s Symbian Series 60 smartphones and the Nokia N-Gage family.
-              </p>
+    .brand-text h1 {
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: 32px;
+      letter-spacing: 1.5px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
 
-              <table class="retro-table spec-table">
-                <thead>
-                  <tr>
-                    <th>Component</th>
-                    <th>Specification / Supported Targets</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="spec-label">Operating System</td>
-                    <td>Symbian OS 6.1, 7.0s, 8.x (<strong>Series 60 1st &amp; 2nd Edition</strong>)</td>
-                  </tr>
-                  <tr>
-                    <td class="spec-label">Compatible Devices</td>
-                    <td>
-                      Nokia N-Gage, Nokia N-Gage QD, Nokia 7650, 3650, 3660, 6600, 6630, 7610, N70
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="spec-label">Storage Space</td>
-                    <td>~100 KB free (ultra-compact native <code>.sis</code> footprint &mdash; fits easily even on Nokia 7650's internal memory!)</td>
-                  </tr>
-                  <tr>
-                    <td class="spec-label">Audio Support</td>
-                    <td>Polyphonic MIDI &amp; WAV audio playback</td>
-                  </tr>
-                  <tr>
-                    <td class="spec-label">PC Emulation</td>
-                    <td>Tested &amp; compatible with N-Gage QD Emulator (RH-29 / EKA1)</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+    .brand-text .subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: bold;
+      letter-spacing: 0.8px;
+    }
 
-          <!-- TAB 4: TRACKLIST -->
-          <section id="tracklist" class="tab-panel" data-panel="tracklist">
-            <div class="section-header">
-              <span class="section-tag">04 // SOUNDTRACK</span>
-              <h2>Official Tracklist</h2>
-            </div>
+    .specs-badge {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border-main);
+      padding: 8px 12px;
+      font-size: 11px;
+      font-family: "Courier New", monospace;
+    }
 
-            <div class="content-box">
-              <p>
-                Crank up your headset or speakerphone! Below is the featured v1.0 setlist included with <strong>Music Session</strong>, spanning electronic, rock, and chiptune-inspired arrangements.
-              </p>
+    .specs-badge div {
+      margin-bottom: 2px;
+    }
 
-              <table class="retro-table track-table">
-                <thead>
-                  <tr>
-                    <th>Track #</th>
-                    <th>Song Title</th>
-                    <th>Composer / Style</th>
-                    <th>Format</th>
-                    <th>BPM</th>
-                    <th>Difficulty</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="track-num">01</td>
-                    <td><strong>Neon Warmup</strong></td>
-                    <td>Session Sound Team / Synthwave</td>
-                    <td><code>MIDI</code></td>
-                    <td>112</td>
-                    <td>
-                      <div class="diff-wrap">
-                        <span class="diff-bars diff-easy" title="Easy"><i></i><i></i><i></i></span>
-                        <span class="diff-label easy">Easy</span>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="track-num">02</td>
-                    <td><strong>S60 Overdrive</strong></td>
-                    <td>K. Lindqvist / Arcade Rock</td>
-                    <td><code>MIDI</code></td>
-                    <td>128</td>
-                    <td>
-                      <div class="diff-wrap">
-                        <span class="diff-bars diff-easy" title="Easy"><i></i><i></i><i></i></span>
-                        <span class="diff-label easy">Easy</span>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="track-num">03</td>
-                    <td><strong>Midnight Riff</strong></td>
-                    <td>Crimson Fret / Hard Rock</td>
-                    <td><code>WAV</code></td>
-                    <td>140</td>
-                    <td>
-                      <div class="diff-wrap">
-                        <span class="diff-bars diff-med" title="Medium"><i></i><i></i><i></i></span>
-                        <span class="diff-label med">Medium</span>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="track-num">04</td>
-                    <td><strong>Steel Highway</strong></td>
-                    <td>V. Korhonen / Electro-Rock</td>
-                    <td><code>MIDI</code></td>
-                    <td>156</td>
-                    <td>
-                      <div class="diff-wrap">
-                        <span class="diff-bars diff-med" title="Medium"><i></i><i></i><i></i></span>
-                        <span class="diff-label med">Medium</span>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="track-num">05</td>
-                    <td><strong>N-Gage Shredder</strong></td>
-                    <td>Session Sound Team / Speed Metal</td>
-                    <td><code>WAV</code></td>
-                    <td>178</td>
-                    <td>
-                      <div class="diff-wrap">
-                        <span class="diff-bars diff-hard" title="Hard"><i></i><i></i><i></i></span>
-                        <span class="diff-label hard">Hard</span>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-              <p class="muted-note">
-                * Tracklist entries are pre-configured placeholders ready for custom song/chart updates.
-              </p>
-            </div>
-          </section>
+    .specs-badge strong {
+      color: var(--accent);
+    }
 
-          <!-- TAB 5: DOWNLOAD -->
-          <section id="download" class="tab-panel" data-panel="download">
-            <div class="section-header">
-              <span class="section-tag">05 // GET THE GAME</span>
-              <h2>Download Music Session</h2>
-            </div>
+    /* Navigation Tabs */
+    nav {
+      background: var(--bg-panel-alt);
+      border-bottom: 1px solid var(--border-main);
+      display: flex;
+      flex-wrap: wrap;
+    }
 
-            <div class="download-hero">
-              <div class="dl-hero-info">
-                <div class="dl-filename">MusicSession.sis</div>
-                <div class="dl-meta">
-                  <span><strong>Version:</strong> v1.0</span>
-                  <span>&bull;</span>
-                  <span><strong>File Size:</strong> ~25 KB (Ultra-compact Symbian C++ build)</span>
-                  <span>&bull;</span>
-                  <span><strong>Format:</strong> EPOC/Symbian SIS Installer</span>
-                </div>
-                <p class="dl-desc">
-                  Symbian Series 60 installation package compatible with Nokia N-Gage, N-Gage QD, and S60 1st/2nd Edition devices.
-                </p>
-              </div>
-              <div class="dl-hero-action">
-                <a href="https://github.com/YSScod/MusicSession/releases/tag/v1.0" class="btn-download-main" download>
-                  <span class="dl-icon">&#9660;</span>
-                  <span>
-                    <strong>DOWNLOAD .SIS</strong>
-                    <small>v1.0 &bull; ~25 KB</small>
-                  </span>
-                </a>
-              </div>
-            </div>
+    nav a {
+      padding: 10px 15px;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--text-main);
+      border-right: 1px solid var(--border-main);
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
 
-            <div class="content-box">
-              <h3 class="sub-heading">Installation Guide</h3>
-              <div class="install-tabs" role="tablist">
-                <button type="button" class="install-tab-btn active" data-install="hardware">Real Hardware (Bluetooth / IR / MMC)</button>
-                <button type="button" class="install-tab-btn" data-install="emulator">PC Emulator (N-Gage QD Emu)</button>
-              </div>
+    nav a:hover {
+      background: var(--bg-panel);
+      text-decoration: none;
+      color: var(--accent);
+    }
 
-              <div class="install-panel active" data-install-panel="hardware">
-                <ol class="install-steps">
-                  <li>Download <code>MusicSession.sis</code> to your PC.</li>
-                  <li>Transfer the <code>.sis</code> file to your Nokia N-Gage / S60 phone via <strong>Bluetooth</strong>, <strong>Infrared (IR)</strong>, or directly onto your <strong>MMC card</strong>.</li>
-                  <li>Open <strong>Messaging</strong> (if sent via Bluetooth/IR) or launch <strong>File Manager</strong> on your phone and select <code>MusicSession.sis</code>.</li>
-                  <li>Follow the on-screen Symbian installer prompts and choose <strong>Phone Memory</strong> or <strong>Memory Card</strong>.</li>
-                  <li>Launch <strong>Music Session</strong> from your S60 Applications menu!</li>
-                </ol>
-              </div>
+    nav a.nav-s80 {
+      margin-left: auto;
+      border-left: 1px solid var(--border-main);
+      border-right: none;
+      background: rgba(255, 255, 255, 0.04);
+    }
 
-              <div class="install-panel" data-install-panel="emulator">
-                <ol class="install-steps">
-                  <li>Extract and launch your configured <a href="https://github.com/ngagesdk/ngage-emu" target="_blank" rel="noopener noreferrer"><strong>N-Gage QD Emulator (EKA1)</strong></a> on Windows.</li>
-                  <li>Place <code>MusicSession.sis</code> into the emulator's virtual <code>C:\</code> or <code>E:\</code> drive folder, or use the emulator's <em>Install SIS</em> menu.</li>
-                  <li>Run the Symbian installer inside the emulator window and confirm installation.</li>
-                  <li>Open the S60 App Launcher, highlight the <strong>Music Session</strong> icon, and press <strong>Enter / 5</strong> to play!</li>
-                </ol>
-              </div>
-            </div>
-          </section>
+    nav a.active-platform {
+      background: var(--accent);
+      color: var(--text-inverse) !important;
+    }
 
-        </main>
+    /* Wide Device Live View Showcase */
+    .showcase {
+      background: var(--bg-panel-alt);
+      border-bottom: 2px solid var(--border-main);
+      padding: 18px 16px;
+      text-align: center;
+    }
 
-        <!-- Persistent Right-Hand Sidebar (240px wide) -->
-        <aside class="right-sidebar" aria-label="N-Gage QD Interactive Screenshot Viewer">
-          <div class="sidebar-box">
-            <div class="sidebar-title">
-              <span>N-GAGE QD LIVE VIEW</span>
-              <span class="led-dot" title="Online"></span>
-            </div>
+    .showcase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 740px;
+      margin: 0 auto 12px;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
 
-            <div class="ngage-device">
-              <div class="ngage-speaker">
-                <span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <div class="ngage-brand">NOKIA</div>
+    .platform-pills {
+      display: flex;
+      gap: 6px;
+    }
 
-              <div class="ngage-screen-bezel">
-                <div class="ngage-screen-viewport" id="screenViewport">
-                  <img
-                    id="screenImage"
-                    src="assets/game_title_screen.png"
-                    alt="Music Session N-Gage Screenshot"
-                    class="ngage-screen-img"
-                  >
-                  <div class="screen-scanlines" aria-hidden="true"></div>
-                </div>
-              </div>
+    .pill-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-main);
+      color: var(--text-main);
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-              <div class="ngage-logo-text">N&bull;GAGE <span class="qd-tag">QD</span></div>
+    .pill-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-inverse);
+    }
 
-              <div class="ngage-controls-row">
-                <button type="button" class="ngage-softkey" id="btnPrev" title="Previous Screenshot">&lsaquo; PREV</button>
-                <div class="ngage-dpad-mini" aria-hidden="true">
-                  <span class="dpad-center"></span>
-                </div>
-                <button type="button" class="ngage-softkey" id="btnNext" title="Next Screenshot">NEXT &rsaquo;</button>
-              </div>
-            </div>
+    /* Device Frame: N-Gage QD Mode */
+    .device-frame {
+      margin: 0 auto;
+      background: var(--device-shell);
+      border: 3px solid var(--device-border);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.2), 0 8px 20px rgba(0,0,0,0.45);
+      transition: all 0.3s ease;
+    }
 
-            <div class="screen-meta">
-              <div class="screen-counter" id="screenCounter">1 / 7</div>
-              <div class="screen-caption" id="screenCaption">Title Screen &mdash; Press 5 to Start</div>
-            </div>
+    .device-frame.ngage-mode {
+      max-width: 470px;
+      border-radius: 38px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
 
-            <div class="zoom-row">
-              <button type="button" class="btn-zoom" id="btnZoomToggle" aria-pressed="false">
-                1x / 2x Zoom: <strong id="zoomStateLabel">1x</strong>
-              </button>
-            </div>
+    .ngage-controls-left, .ngage-controls-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: #8b909a;
+      font-size: 9px;
+      font-weight: bold;
+    }
 
-            <div class="quick-dl-wrap">
-              <a href="https://github.com/YSScod/MusicSession/releases/download/v1.0" class="btn-quick-download" id="btnQuickDownload">
-                &#9660; QUICK DOWNLOAD
-              </a>
-              <span class="quick-dl-sub">MusicSession.sis (~25 KB)</span>
-            </div>
-          </div>
-        </aside>
-      </div>
+    .dpad-mock {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #1b1d22;
+      border: 2px solid #454954;
+      box-shadow: inset 0 2px 5px #000;
+    }
 
-      <footer class="site-footer">
-        <div class="footer-badges">
-          <span class="retro-badge">BEST VIEWED IN 1024&times;768</span>
-          <span class="retro-badge badge-red">100% NATIVE SYMBIAN C++</span>
-          <span class="retro-badge">S60 1ST / 2ND EDITION</span>
-        </div>
-        <div class="footer-copy">
-          &copy; 2026&ndash;2027 Music Session Dev Team. Symbian &amp; Nokia N-Gage are trademarks of their respective owners.
-        </div>
-      </footer>
-    </div>
-  </div>
+    .numpad-mock {
+      display: grid;
+      grid-template-columns: repeat(3, 14px);
+      gap: 4px;
+    }
 
-  <!-- 2x Zoom Modal Overlay (352x416 Crisp Pixel View) -->
-  <div class="zoom-modal" id="zoomModal" aria-hidden="true" role="dialog" aria-label="2x Zoomed N-Gage Screen">
-    <div class="zoom-modal-box">
-      <div class="zoom-modal-header">
-        <span id="zoomModalTitle">N-GAGE QD 2X VIEW (352&times;416)</span>
-        <button type="button" class="zoom-close-btn" id="btnZoomClose">&times; 1x</button>
-      </div>
-      <div class="zoom-modal-screen">
-        <img id="zoomModalImage" src="assets/game_title_screen.png" alt="2x Zoomed Screenshot">
-      </div>
-      <div class="zoom-modal-footer">
-        <button type="button" class="ngage-softkey" id="btnModalPrev">&lsaquo; PREV</button>
-        <span class="screen-caption" id="zoomModalCaption">Title Screen</span>
-        <button type="button" class="ngage-softkey" id="btnModalNext">NEXT &rsaquo;</button>
-      </div>
-    </div>
-  </div>
+    .numpad-mock span {
+      height: 14px;
+      background: #22252b;
+      border: 1px solid #484c56;
+      border-radius: 3px;
+    }
 
-  <script src="script.js"></script>
-</body>
-</html>
+    .screen-bezel {
+      background: #08080a;
+      border: 4px solid #111215;
+      border-radius: 6px;
+      padding: 6px;
+      box-shadow: inset 0 0 8px #000;
+    }
 
+    .device-frame.ngage-mode .screen-viewport {
+      width: 176px;
+      height: 208px;
+      background: #000;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Device Frame: Nokia 9300i Communicator Mode (640x200) */
+    .device-frame.s80-mode {
+      max-width: 720px;
+      border-radius: 16px;
+      padding: 14px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .device-frame.s80-mode .ngage-controls-left,
+    .device-frame.s80-mode .ngage-controls-right {
+      display: none;
+    }
+
+    .s80-top-label {
+      display: none;
+      width: 100%;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: bold;
+      color: #3a414a;
+      margin-bottom: 6px;
+      padding: 0 8px;
+      letter-spacing: 1px;
+    }
+
+    .device-frame.s80-mode .s80-top-label {
+      display: flex;
+    }
+
+    .device-frame.s80-mode .screen-bezel {
+      width: 100%;
+      max-width: 656px;
+      background: #1a1d21;
+      border-color: #5b636e;
+    }
+
+    .device-frame.s80-mode .screen-viewport {
+      width: 100%;
+      max-width: 640px;
+      aspect-ratio: 640 / 200;
+      background: #000;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .screen-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+      display: block;
+    }
+
+    .showcase-controls {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 12px;
+    }
+
+    .nav-arrow {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-main);
+      color: var(--text-main);
+      padding: 4px 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .nav-arrow:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .caption-text {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Main Content Sections */
+    main {
+      padding: 20px;
+    }
+
+    section {
+      margin-bottom: 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-main);
+    }
+
+    section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .sec-label {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 2px;
+    }
+
+    h2 {
+      font-size: 19px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+
+    h3 {
+font-size: 14px;
+margin: 14px 0 8px;
+color: var(--text-main);
+}
+p {
+margin-bottom: 10px;
+}
+ul.feature-list {
+list-style: none;
+margin: 10px 0;
+}
+ul.feature-list li {
+padding: 5px 0 5px 16px;
+position: relative;
+}
+ul.feature-list li::before {
+content: "▪";
+color: var(--accent);
+position: absolute;
+left: 0;
+font-size: 14px;
+}
+/* Tables */
+table {
+width: 100%;
+border-collapse: collapse;
+margin: 10px 0;
+font-size: 12px;
+background: var(--bg-panel);
+}
+th, td {
+border: 1px solid var(--border-main);
+padding: 8px 10px;
+text-align: left;
+}
+th {
+background: var(--bg-panel-alt);
+color: var(--accent);
+text-transform: uppercase;
+font-size: 11px;
+}
+/* Download & Track Pack Cards */
+.download-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 14px;
+margin-top: 12px;
+}
+@media (max-width: 640px) {
+.download-grid {
+grid-template-columns: 1fr;
+}
+.device-frame.ngage-mode {
+padding: 12px;
+}
+.ngage-controls-left, .ngage-controls-right {
+display: none;
+}
+}
+.dl-card {
+background: var(--bg-panel);
+border: 1px solid var(--border-main);
+padding: 14px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+}
+.dl-card.highlighted {
+border: 2px solid var(--accent);
+box-shadow: 0 0 15px var(--accent-glow);
+}
+.dl-card h4 {
+font-size: 15px;
+margin-bottom: 4px;
+}
+.dl-meta {
+font-size: 11px;
+color: var(--text-muted);
+margin-bottom: 10px;
+font-family: "Courier New", monospace;
+}
+.btn-download {
+display: inline-block;
+background: var(--btn-grad);
+color: var(--text-inverse) !important;
+font-weight: bold;
+text-align: center;
+padding: 10px 14px;
+border: 1px solid rgba(255,255,255,0.2);
+text-transform: uppercase;
+font-size: 12px;
+letter-spacing: 0.5px;
+cursor: pointer;
+}
+.btn-download:hover {
+filter: brightness(1.1);
+text-decoration: none;
+}
+.trackpack-box {
+margin-top: 16px;
+background: var(--bg-panel);
+border: 1px dashed var(--accent);
+padding: 12px 14px;
+}
+footer {
+background: var(--bg-panel-alt);
+border-top: 1px solid var(--border-main);
+padding: 14px 20px;
+text-align: center;
+font-size: 11px;
+color: var(--text-muted);
+}
+
+
+SYMBIAN OS PORTABLE RHYTHM ENGINE // EKA1 & EKA2 READY
+EDITION: SERIES 60 / N-GAGE
+SYMBIAN S60 • S80 • S90
+MUSIC SESSION
+NATIVE C++ RHYTHM ACTION FOR CLASSIC SYMBIAN
+
+ENGINE: Symbian C++ (No STL)
+AUDIO: Multi-channel MIDI & WAV
+RELEASE: v1.0 (+ SIS Track Packs)
+
+About
+Controls
+Requirements
+Download
+Series 60 / N-Gage
+Series 80 (9300i / 9500)
+LIVE VIEW // NOKIA N-GAGE QD (176×208)
+
+N-Gage / S60
+Nokia 9300i (S80)
+
+NOKIA 9300i COMMUNICATOR
+SERIES 80 • 640×200
+D-PAD
+1–6 LANES
+
+◄ PREV
+1 / 4
+NEXT ►
+
+Title Screen — Press 5 to Start
+01 // OVERVIEW
+About Music Session
+is an arcade rhythm action game written natively in Symbian C++ for classic Nokia smartphones and communicators. Built from scratch without heavy wrappers, the engine delivers ultra-responsive keypad input and smooth frame pacing across Series 60, Series 80, and upcoming Series 90 devices.
+• Multi-Platform Symbian Architecture: Optimized layouts for both vertical 176×208 S60 screens and widescreen 640×200 Series 80 communicators.
+• 3-Lane Fret Highway: Hit incoming notes in sync with the rhythm (PERFECT, GOOD, MISS) and stack combo multipliers.
+• Modular .SIS Track Packs: Expand your song library effortlessly by installing standalone .sis song packs straight to Phone Memory (C:) or Memory Card (E:/D:).
+• Hardware & Emulator Calibration: Millisecond audio offset adjustment for lag-free play on real phones and PC emulators.
+02 // INPUT MAPPING
+In-Game Controls
+
+Platform	Left Lane	Center Lane	Right Lane	Menu / Pause
+Series 60 / N-Gage
+	Keys 1 / 4	Keys 2 / 5	Keys 3 / 6	D-Pad & Softkeys
+Series 80 (9300/9500)
+	A / Z / 1	S / X / 2	D / C / 3	Arrows, Enter & CBA Keys
+
+Таблица 1Экспортировать в Таблицы
+03 // COMPATIBILITY
+Supported Symbian Platforms
+
+Platform Edition	Resolution	Tested Devices & Emulators
+Series 60 (1st & 2nd Ed.)
+Symbian OS 6.1, 7.0s, 8.x
+	176×208	Nokia N-Gage, N-Gage QD, 7650, 3650, 6600, 6630, 7610, N70 + ngage-emu
+Series 80 (v2.0)
+Symbian OS 7.0s
+	640×200	Nokia 9300, Nokia 9300i, Nokia 9500 Communicator
+Series 90 (Planned)
+Symbian OS 7.0s
+	640×320	Nokia 7710 (Touch + Hardware Keys adaptation in roadmap)
+04 // RELEASES & TRACK PACKS
+Download Game & Song Packs
+MusicSession_S60.sis
+v1.0 • ~25 KB • S60 1st/2nd Ed. & N-Gage
+Core game installer with built-in starter setlist for Nokia N-Gage and S60 smartphones.
+▼ Download S60 (.SIS)
+MusicSession_S80.sis
+In Development • Widescreen 640×200 • Nokia 9300i/9500
+Communicator edition featuring wide fret highway and full QWERTY keyboard mapping.
+▼ Download S80 (.SIS)
+
++ Expansion .SIS Track Packs (Plug & Play)
+Download standalone song packs (e.g., MS-Rock2000s.sis, MS-Pop90s.sis, MS-RandomMidi-N7650.sis). Install them to C:</code> or E:</code> — they automatically unpack into \MusicSession\Songs</code> and appear in your in-game tracklist!
+© 2026 YSScod • Source code licensed under GNU GPL v3.0 on GitHub.
+
+const slidesData = {
+s60: [
+{ src: "./assets/game_title_screen.png", caption: "Title Screen (S60 / N-Gage) — Press 5 to Start" },
+{ src: "./assets/main_menu_screen.png", caption: "Main Menu & Track Selection" },
+{ src: "./assets/gameplay_screen.png", caption: "3-Lane Note Highway — Live Gameplay" }
+],
+s80: [
+{ src: "./assets/s80_gameplay.gif", caption: "Nokia 9300i Communicator (640×200) — Widescreen Gameplay" },
+{ src: "./assets/game_title_screen.png", caption: "Series 80 Edition — Wide Fret Layout Preview" }
+]
+};
+let currentPlatform = "s60";
+let currentIndex = 0;
+function activatePlatform(platform) {
+currentPlatform = platform;
+currentIndex = 0;
+const body = document.body;
+const frame = document.getElementById("device-frame");
+const title = document.getElementById("device-title");
+const themeLabel = document.getElementById("current-theme-label");
+if (platform === "s80") {
+body.classList.add("theme-s80");
+frame.classList.remove("ngage-mode");
+frame.classList.add("s80-mode");
+title.textContent = "LIVE VIEW // NOKIA 9300i COMMUNICATOR (640×200)";
+themeLabel.textContent = "EDITION: SERIES 80 COMMUNICATOR";
+document.getElementById("tab-s80").classList.add("active-platform");
+document.getElementById("tab-s60").classList.remove("active-platform");
+document.getElementById("pill-s80").classList.add("active");
+document.getElementById("pill-s60").classList.remove("active");
+document.getElementById("card-s80").classList.add("highlighted");
+document.getElementById("card-s60").classList.remove("highlighted");
+} else {
+body.classList.remove("theme-s80");
+frame.classList.remove("s80-mode");
+frame.classList.add("ngage-mode");
+title.textContent = "LIVE VIEW // NOKIA N-GAGE QD (176×208)";
+themeLabel.textContent = "EDITION: SERIES 60 / N-GAGE";
+document.getElementById("tab-s60").classList.add("active-platform");
+document.getElementById("tab-s80").classList.remove("active-platform");
+document.getElementById("pill-s60").classList.add("active");
+document.getElementById("pill-s80").classList.remove("active");
+document.getElementById("card-s60").classList.add("highlighted");
+document.getElementById("card-s80").classList.remove("highlighted");
+}
+renderSlide();
+}
+function renderSlide() {
+const list = slidesData[currentPlatform];
+const item = list[currentIndex];
+document.getElementById("live-screen-img").src = item.src;
+document.getElementById("slide-caption").textContent = item.caption;
+document.getElementById("slide-counter").textContent = (currentIndex + 1) + " / " + list.length;
+}
+function nextSlide() {
+const list = slidesData[currentPlatform];
+currentIndex = (currentIndex + 1) % list.length;
+renderSlide();
+}
+function prevSlide() {
+const list = slidesData[currentPlatform];
+currentIndex = (currentIndex - 1 + list.length) % list.length;
+renderSlide();
+}
