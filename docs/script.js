@@ -1,150 +1,70 @@
-(function () {
-  "use strict";
+const slidesData = {
+  s60: [
+    { src: "./assets/game_title_screen.png", caption: "Title Screen (S60 / N-Gage) — Press 5 to Start" },
+    { src: "./assets/main_menu_screen.png", caption: "Main Menu & Track Selection" },
+    { src: "./assets/gameplay_screen.png", caption: "3-Lane Note Highway — Live Gameplay" }
+  ],
+  s80: [
+    { src: "./assets/s80_gameplay.gif", caption: "Nokia 9300i Communicator (640×200) — Widescreen Gameplay" },
+    { src: "./assets/game_title_screen.png", caption: "Series 80 Edition — Wide Fret Layout Preview" }
+  ]
+};
 
-  // 1. Navigation Tabs + Anchor Link Support
-  const navTabs = document.querySelectorAll(".nav-tab");
-  const tabPanels = document.querySelectorAll(".tab-panel");
+let currentPlatform = "s60";
+let currentIndex = 0;
 
-  function activateTab(tabId, updateHash) {
-    const validIds = Array.from(tabPanels).map((p) => p.getAttribute("data-panel"));
-    const targetId = validIds.includes(tabId) ? tabId : "about";
+function activatePlatform(platform) {
+  currentPlatform = platform;
+  currentIndex = 0;
 
-    navTabs.forEach((tab) => {
-      tab.classList.toggle("active", tab.getAttribute("data-tab") === targetId);
-    });
+  const body = document.body;
+  const frame = document.getElementById("device-frame");
+  const title = document.getElementById("device-title");
+  const themeLabel = document.getElementById("current-theme-label");
 
-    tabPanels.forEach((panel) => {
-      panel.classList.toggle("active", panel.getAttribute("data-panel") === targetId);
-    });
+  if (platform === "s80") {
+    body.classList.add("theme-s80");
+    frame.classList.remove("ngage-mode");
+    frame.classList.add("s80-mode");
+    title.textContent = "LIVE VIEW // NOKIA 9300i COMMUNICATOR (640×200)";
+    themeLabel.textContent = "EDITION: SERIES 80 COMMUNICATOR";
 
-    if (updateHash) {
-      history.replaceState(null, "", "#" + targetId);
-    }
+    document.getElementById("tab-s80").classList.add("active-platform");
+    document.getElementById("tab-s60").classList.remove("active-platform");
+    document.getElementById("card-s80").classList.add("highlighted");
+    document.getElementById("card-s60").classList.remove("highlighted");
+  } else {
+    body.classList.remove("theme-s80");
+    frame.classList.remove("s80-mode");
+    frame.classList.add("ngage-mode");
+    title.textContent = "LIVE VIEW // NOKIA N-GAGE QD (176×208)";
+    themeLabel.textContent = "EDITION: SERIES 60 / N-GAGE";
+
+    document.getElementById("tab-s60").classList.add("active-platform");
+    document.getElementById("tab-s80").classList.remove("active-platform");
+    document.getElementById("card-s60").classList.add("highlighted");
+    document.getElementById("card-s80").classList.remove("highlighted");
   }
 
-  navTabs.forEach((tab) => {
-    tab.addEventListener("click", function (e) {
-      e.preventDefault();
-      activateTab(this.getAttribute("data-tab"), true);
-    });
-  });
+  renderSlide();
+}
 
-  const btnQuickDownload = document.getElementById("btnQuickDownload");
-  if (btnQuickDownload) {
-    btnQuickDownload.addEventListener("click", function (e) {
-      e.preventDefault();
-      activateTab("download", true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
+function renderSlide() {
+  const list = slidesData[currentPlatform];
+  const item = list[currentIndex];
+  document.getElementById("live-screen-img").src = item.src;
+  document.getElementById("slide-caption").textContent = item.caption;
+  document.getElementById("slide-counter").textContent = (currentIndex + 1) + " / " + list.length;
+}
 
-  function syncFromHash() {
-    const hash = window.location.hash.replace("#", "").toLowerCase();
-    if (hash) {
-      activateTab(hash, false);
-    }
-  }
-  window.addEventListener("hashchange", syncFromHash);
-  syncFromHash();
+function nextSlide() {
+  const list = slidesData[currentPlatform];
+  currentIndex = (currentIndex + 1) % list.length;
+  renderSlide();
+}
 
-  // 2. Download Tab: Hardware vs. Emulator Install Mini-Tabs
-  const installTabBtns = document.querySelectorAll(".install-tab-btn");
-  const installPanels = document.querySelectorAll(".install-panel");
-
-  installTabBtns.forEach((btn) => {
-    btn.addEventListener("click", function () {
-      const target = this.getAttribute("data-install");
-      installTabBtns.forEach((b) => b.classList.toggle("active", b === this));
-      installPanels.forEach((p) => {
-        p.classList.toggle("active", p.getAttribute("data-install-panel") === target);
-      });
-    });
-  });
-
-  // 3. Persistent N-Gage QD Screenshot Viewer (Actual ./assets/ filenames)
-  const screenshots = [
-    { src: "assets/game_title_screen.png", caption: "Title Screen — Press 5 to Start" },
-    { src: "assets/main_menu_screen.png", caption: "Main Menu — Native Symbian S60 UI" },
-    { src: "assets/gameplay_screen.png", caption: "Live Gameplay — Note Highway @ 60 FPS" },
-    { src: "assets/score_screen.png", caption: "Score Screen — PERFECT / GOOD Breakdown" },
-    { src: "assets/settings_screen.png", caption: "Settings — Audio Offset Calibration" },
-    { src: "assets/about_screen.png", caption: "About Screen — Build Info & Credits" },
-    { src: "assets/game%20icon_screen.png", caption: "S60 App Launcher — Music Session Icon" }
-  ];
-
-  let currentIndex = 0;
-  let isZoom2x = false;
-
-  const screenImage = document.getElementById("screenImage");
-  const screenCounter = document.getElementById("screenCounter");
-  const screenCaption = document.getElementById("screenCaption");
-  const btnPrev = document.getElementById("btnPrev");
-  const btnNext = document.getElementById("btnNext");
-
-  const btnZoomToggle = document.getElementById("btnZoomToggle");
-  const zoomStateLabel = document.getElementById("zoomStateLabel");
-  const zoomModal = document.getElementById("zoomModal");
-  const zoomModalImage = document.getElementById("zoomModalImage");
-  const zoomModalCaption = document.getElementById("zoomModalCaption");
-  const btnZoomClose = document.getElementById("btnZoomClose");
-  const btnModalPrev = document.getElementById("btnModalPrev");
-  const btnModalNext = document.getElementById("btnModalNext");
-
-  function renderScreenshot() {
-    const item = screenshots[currentIndex];
-    screenImage.src = item.src;
-    screenImage.alt = item.caption;
-    screenCounter.textContent = (currentIndex + 1) + " / " + screenshots.length;
-    screenCaption.textContent = item.caption;
-
-    zoomModalImage.src = item.src;
-    zoomModalImage.alt = item.caption;
-    zoomModalCaption.textContent = item.caption;
-  }
-
-  function prevScreenshot() {
-    currentIndex = (currentIndex - 1 + screenshots.length) % screenshots.length;
-    renderScreenshot();
-  }
-
-  function nextScreenshot() {
-    currentIndex = (currentIndex + 1) % screenshots.length;
-    renderScreenshot();
-  }
-
-  function setZoom(zoomed) {
-    isZoom2x = zoomed;
-    zoomStateLabel.textContent = isZoom2x ? "2x" : "1x";
-    btnZoomToggle.classList.toggle("active", isZoom2x);
-    btnZoomToggle.setAttribute("aria-pressed", String(isZoom2x));
-    zoomModal.classList.toggle("open", isZoom2x);
-    zoomModal.setAttribute("aria-hidden", String(!isZoom2x));
-  }
-
-  btnPrev.addEventListener("click", prevScreenshot);
-  btnNext.addEventListener("click", nextScreenshot);
-  btnModalPrev.addEventListener("click", prevScreenshot);
-  btnModalNext.addEventListener("click", nextScreenshot);
-
-  btnZoomToggle.addEventListener("click", function () {
-    setZoom(!isZoom2x);
-  });
-
-  btnZoomClose.addEventListener("click", function () {
-    setZoom(false);
-  });
-
-  zoomModal.addEventListener("click", function (e) {
-    if (e.target === zoomModal) {
-      setZoom(false);
-    }
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && isZoom2x) {
-      setZoom(false);
-    }
-  });
-
-  renderScreenshot();
-})();
+function prevSlide() {
+  const list = slidesData[currentPlatform];
+  currentIndex = (currentIndex - 1 + list.length) % list.length;
+  renderSlide();
+}
