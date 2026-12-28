@@ -1,0 +1,24 @@
+#ifndef __MYGAME_HRH__
+#define __MYGAME_HRH__
+
+// Application commands
+enum TMyGameCommands
+    {
+    EMyGameCmdExit = 1,
+    EMyGameCmdNewGame = 2,
+    EMyGameCmdAbout = 3,
+    EMyGameCmdControls = 4,
+    EMyGameCmdSelectSong = 5,
+    EMyGameCmdVolume = 6,
+    EMyGameCmdPause = 7,
+    EMyGameCmdAudioOffset = 8
+    };
+
+// View IDs
+enum TMyGameViews
+    {
+    EMyGameViewMain = 1
+    };
+
+#endif // __MYGAME_HRH__
+

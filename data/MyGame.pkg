@@ -1,0 +1,16 @@
+; MyGame installation package for S60 1st Edition
+; Platform UID: 0x101F6F88 (S60 1st Edition)
+; App UID: 0x100039CE
+
+&EN
+
+#{"Music Session"},(0x01234567),1,0,0
+
+; Platform: S60 1st Edition
+(0x101F6F88), 0, 0, 0, {"Series60ProductID"}
+
+; Source files - built from armi urel build
+"C:\N-Gages-SDK\sdk\sdk\6.1\Series60\Epoc32\Release\armi\urel\MUSICSESSION.APP"-"!:\system\apps\MusicSession\MusicSession.app"
+"C:\N-Gages-SDK\sdk\sdk\6.1\Series60\Epoc32\Release\armi\urel\MYGAME.RSC"-"!:\system\apps\MusicSession\MusicSession.rsc"
+"C:\N-Gages-SDK\sdk\sdk\6.1\Series60\Epoc32\Release\armi\urel\MUSICSESSION.AIF"-"!:\system\apps\MusicSession\MusicSession.aif"
+

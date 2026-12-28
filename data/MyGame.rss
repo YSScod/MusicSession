@@ -1,0 +1,45 @@
+NAME MYGA
+
+#include <eikon.rh>
+#include <avkon.rh>
+#include <avkon.rsg>
+#include "MyGame.hrh"
+
+RESOURCE RSS_SIGNATURE
+    {
+    }
+
+RESOURCE TBUF
+    {
+    buf="MusicS";
+    }
+
+RESOURCE EIK_APP_INFO
+    {
+    menubar = r_mygame_menubar;
+    cba = R_AVKON_SOFTKEYS_OPTIONS_EXIT;
+    }
+
+RESOURCE MENU_BAR r_mygame_menubar
+    {
+    titles =
+        {
+        MENU_TITLE { menu_pane = r_mygame_menu; txt = "MyGame"; }
+        };
+    }
+
+RESOURCE MENU_PANE r_mygame_menu
+    {
+    items =
+        {
+        MENU_ITEM { command = EMyGameCmdSelectSong;  txt = "Select Song"; },
+        MENU_ITEM { command = EMyGameCmdPause;       txt = "Pause"; },
+        MENU_ITEM { command = EMyGameCmdNewGame;     txt = "New Game"; },
+        MENU_ITEM { command = EMyGameCmdControls;    txt = "Controls"; },
+        MENU_ITEM { command = EMyGameCmdVolume;      txt = "Volume"; },
+        MENU_ITEM { command = EMyGameCmdAudioOffset; txt = "Audio Offset"; },
+        MENU_ITEM { command = EMyGameCmdAbout;       txt = "About"; },
+        MENU_ITEM { command = EMyGameCmdExit;        txt = "Exit"; }
+        };
+    }
+

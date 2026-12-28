@@ -1,0 +1,30 @@
+# Правила разработки под Symbian OS 6.1 (S60 1st Edition / N-Gage SDK)
+
+1. **Окружение и сборка:**
+   - Разработка и сборка выполняются локально на этом ПК (Windows 10).
+   - Целевая платформа: Symbian OS 6.1 (S60 1st Edition / N-Gage SDK).
+   - N-Gage SDK установлен по пути: C:\N-Gages-SDK
+   - Symbian 6.1 часть SDK находится в: C:\N-Gages-SDK\sdk\sdk\6.1\Series60\
+   - EPOCROOT: \N-Gages-SDK\sdk\sdk\6.1\Series60\
+   - Путь к заголовочным файлам SDK: C:\N-Gages-SDK\sdk\sdk\6.1\Series60\Epoc32\Include
+   - Инструменты сборки: C:\N-Gages-SDK\sdk\sdk\6.1\Shared\EPOC32\Tools\ (bldmake, abld, makmake)
+   - Команды сборки запускаются из корня проекта одной командой: `cmd /c build.bat` (внутри вызывает `bldmake bldfiles`, `makmake.pl MyGame.mmp ARMI`, `nmake -nologo -f MYGAME.ARMI CFG=UREL` и `makesis data\MyGame.pkg MyGame.sis`).
+   - Сборка под эмулятор (wins) не поддерживается — только `armi urel`.
+
+2. **Ограничения C++ (критично для старого компилятора):**
+   - Строго запрещено использовать стандартную библиотеку C++ (STL: `std::string`, `std::vector`, `iostream` и т.д.).
+   - Запрещены стандартные исключения C++ (`try`, `catch`, `throw`) и `dynamic_cast` / RTTI.
+   - Придерживайся стандарта C++98 (уровень Visual C++ 6.0 / GCC 2.95). Не используй возможности современных стандартов (C++11 и новее: `auto`, `nullptr`, лямбды, `override`, `constexpr`).
+
+3. **Архитектура и идиомы Symbian C++:**
+   - Работа со строками и буферами — строго через дескрипторы (`TBuf`, `TBufC`, `HBufC`, `TPtr`, `TPtrC`, `TDesC`, `TDes`).
+   - Обработка ошибок и управление памятью — только через `TRAP` / `TRAPD`, `User::Leave()`, `User::LeaveIfError()` и стек очистки (`CleanupStack::PushL()`, `Pop()`, `PopAndDestroy()`).
+   - Создание объектов в куче (наследников `CBase`) — строго через двухэтапное конструирование (`NewL`, `NewLC`, `ConstructL`).
+   - Обязательное соблюдение соглашения об именовании префиксов классов: `C` (наследники `CBase`), `T` (типы-значения без деструктора), `R` (ресурсы/хэндлы), `M` (интерфейсы/миксины), `E` (перечисления), `K` (константы), `i` (поля класса), `a` (аргументы функций).
+   - Используйте базовые классы S60 1st Edition (Avkon): `CAknApplication`, `CAknDocument`, `CAknAppUi`, `CCoeControl` (заголовки `<aknapp.h>`, `<akndoc.h>`, `<aknappui.h>` и библиотека `avkon.lib` присутствуют в SDK).
+   - Не используйте синтаксис Symbian 9 (`CAPABILITY`, `\private\`).
+
+4. **Форматирование и кодировка файлов:**
+   - Кодировка всех исходных файлов (`.cpp`, `.h`, `.mmp`, `.inf`, `.rss`, `.hrh`) — строго **ASCII** или **Windows-1251** (без UTF-8 BOM, иначе компилятор ресурсов `rcomp` и старые парсеры выдадут ошибку).
+   - В конце каждого файла должна оставаться пустая строка (требование старого компилятора GCC).
+   - В путях к файлам проекта не должно быть пробелов и кириллицы.

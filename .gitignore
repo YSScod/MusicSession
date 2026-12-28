@@ -1,0 +1,21 @@
+# Временные файлы сборки Symbian и GCC
+*.o
+*.obj
+*.exe
+*.dll
+*.lib
+*.map
+*.sym
+*.rsc
+*.rsg
+*.aif
+*.mbm
+*.sis
+ABLD.BAT
+*.make
+*.uid.cpp
+
+# Настройки VS Code и системный мусор
+.vscode/
+Thumbs.db
+Desktop.ini

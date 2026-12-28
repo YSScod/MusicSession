@@ -1,0 +1,17 @@
+TARGET MusicSession.app
+TARGETTYPE app
+UID 0x100039CE 0x01234567
+TARGETPATH \system\apps\MusicSession
+SOURCEPATH ..\src
+SOURCE MyGame.cpp
+SOURCE MyGameApp.cpp
+SOURCE MyGameDocument.cpp
+SOURCE MyGameAppUi.cpp
+SOURCE MyGameView.cpp
+RESOURCE ..\data\MyGame.rss
+USERINCLUDE ..\inc
+SYSTEMINCLUDE \epoc32\include
+LIBRARY euser.lib estor.lib efsrv.lib apparc.lib cone.lib eikcore.lib eikcoctl.lib ws32.lib fbscli.lib bitgdi.lib gdi.lib avkon.lib mediaclientaudio.lib
+
+
+
