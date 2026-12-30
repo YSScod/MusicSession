@@ -82,7 +82,7 @@ header {
 }
 
 .brand { display: flex; align-items: center; gap: 16px; }
-.logo-svg { width: 66px; height: 74px; flex-shrink: 0; }
+.logo-svg { width: 84px; height: 74px; flex-shrink: 0; }
 
 .brand-text .tag {
   display: inline-block;
