@@ -2,8 +2,8 @@
 
 A rhythm action game inspired by *Guitar Hero* and the Nokia N-Gage era, built natively in Symbian C++ for classic Series 60 smartphones.
 
-🌐 **[Official Promo Page & Web Portal](https://ysscod.github.io/MusicSession)**  
-📥 **[Download Latest Release (`MusicSession_S60.sis`)](https://ysscod.github.io/MusicSession/#download)**
+🌐 **[Official Promo Page & Web Portal](https://musicsession.sergeyyablochko.workers.dev/)**  
+📥 **[Download Latest Release (`MusicSession.sis`)](https://musicsession.sergeyyablochko.workers.dev/#download)**
 
 ---
 
